@@ -31,11 +31,23 @@ const LikedMealsPage = ({ likedMeals, toggleLike }) => {
         fetchLikedMeals()
     }, [likedMeals])
 
-    if (loading) return <div className="loading">Loading liked meals...</div>
+    if (loading) return (
+        <div className="container" style={{ animation: 'fadeIn 0.5s ease-out' }}>
+            <div className="loading">
+                <div className="spinner"></div>
+                Loading your favorites...
+            </div>
+        </div>
+    )
 
     return (
-        <div className="container">
-            <h1>Liked Meals</h1>
+        <div className="container" style={{ animation: 'fadeIn 0.5s ease-out' }}>
+            <div style={{ textAlign: 'center', marginBottom: '3rem', marginTop: '1rem' }}>
+                <h1 className="hero-title" style={{ fontSize: '2.5rem' }}>Your Liked Meals</h1>
+                <p className="hero-subtitle">
+                    All your saved recipes in one place.
+                </p>
+            </div>
             {meals.length === 0 ? (
                 <p style={{ marginTop: '2rem', textAlign: 'center', fontSize: '1.2rem' }}>
                     No liked meals yet.

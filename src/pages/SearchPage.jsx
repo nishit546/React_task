@@ -38,7 +38,14 @@ const SearchPage = ({ likedMeals, toggleLike }) => {
     }
 
     return (
-        <div className="container">
+        <div className="container" style={{ animation: 'fadeIn 0.5s ease-out' }}>
+            <div style={{ textAlign: 'center', marginBottom: '3rem', marginTop: '1rem' }}>
+                <h1 className="hero-title">Discover Delicious Recipes</h1>
+                <p className="hero-subtitle">
+                    Explore curated meals from around the world, find your new favorite dish, and save it for later.
+                </p>
+            </div>
+
             <form onSubmit={handleSearch} className="search-container">
                 <input
                     type="text"
@@ -50,8 +57,13 @@ const SearchPage = ({ likedMeals, toggleLike }) => {
                 <button type="submit" className="btn btn-primary">Search</button>
             </form>
 
-            {loading && <div className="loading">Loading meals...</div>}
-            {error && <div className="error">{error}</div>}
+            {loading && (
+                <div className="loading">
+                    <div className="spinner"></div>
+                    Loading amazing meals...
+                </div>
+            )}
+            {error && <div className="error" style={{ textAlign: 'center', color: '#ff4757' }}>{error}</div>}
 
             {!loading && !error && (
                 <div className="grid">

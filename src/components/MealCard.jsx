@@ -3,12 +3,14 @@ import { Link } from 'react-router-dom'
 const MealCard = ({ meal, isLiked, onToggleLike, isLikedPage }) => {
     return (
         <div className="card">
-            <img src={meal.strMealThumb} alt={meal.strMeal} className="card-img" />
+            <div className="card-img-wrapper">
+                <img src={meal.strMealThumb} alt={meal.strMeal} className="card-img" loading="lazy" />
+            </div>
             <div className="card-content">
                 <h3>{meal.strMeal}</h3>
-                <p style={{ color: '#666', marginBottom: '1rem' }}>{meal.strCategory}</p>
-                <div style={{ display: 'flex', gap: '0.5rem' }}>
-                    <Link to={`/meal/${meal.idMeal}`} className="btn btn-outline">
+                <span className="card-category">{meal.strCategory}</span>
+                <div style={{ display: 'flex', gap: '0.5rem', marginTop: 'auto' }}>
+                    <Link to={`/meal/${meal.idMeal}`} className="btn btn-outline" style={{ flex: 1, padding: '0.6rem 0' }}>
                         View Details
                     </Link>
                     <button
